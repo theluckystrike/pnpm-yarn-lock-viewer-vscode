@@ -1,0 +1,320 @@
+{
+  "name": "zovo-pnpm-yarn-lock-viewer",
+  "displayName": "pnpm & Yarn Lockfile Auditor",
+  "description": "Inspect pnpm-lock.yaml, yarn.lock and bun.lock files offline in VS Code: duplicate package version detector, dependency depth and tree summary, integrity hash and registry audit, and workspace link map with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/pnpm-yarn-lock-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/pnpm-yarn-lock-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/pnpm-yarn-lock-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "pnpm",
+    "pnpm-lock.yaml",
+    "yarn",
+    "yarn.lock",
+    "bun.lock",
+    "lockfile",
+    "dependencies",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-lockview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-lockview.viewer",
+        "displayName": "pnpm & Yarn Lockfile Auditor",
+        "selector": [
+          {
+            "filenamePattern": "pnpm-lock.yaml"
+          },
+          {
+            "filenamePattern": "*.pnpm-lock.yaml"
+          },
+          {
+            "filenamePattern": "yarn.lock"
+          },
+          {
+            "filenamePattern": "bun.lock"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoLockview.openWith",
+        "title": "Open in pnpm & Yarn Lockfile Auditor",
+        "category": "pnpm & Yarn Lockfile Auditor",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoLockview.openSample",
+        "title": "Open the Sample pnpm-lock.yaml File",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.openWalkthrough",
+        "title": "Get Started",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.auditLockfile",
+        "title": "Audit lockfile integrity & duplicates (Pro, 1 free try)",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.diffLockfiles",
+        "title": "Compare two lockfiles (Pro, 1 free try)",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.exportPackageInventory",
+        "title": "Export package & license inventory (Pro, 1 free try)",
+        "category": "pnpm & Yarn Lockfile Auditor"
+      },
+      {
+        "command": "zovoLockview.zovoPro.auditLockfile",
+        "title": "Zovo Pro: Audit lockfile integrity & duplicates"
+      },
+      {
+        "command": "zovoLockview.zovoPro.diffLockfiles",
+        "title": "Zovo Pro: Compare two lockfiles"
+      },
+      {
+        "command": "zovoLockview.zovoPro.exportPackageInventory",
+        "title": "Zovo Pro: Export package & license inventory"
+      },
+      {
+        "command": "zovoLockview.zovoTitle.auditLockfile",
+        "title": "Zovo Pro: Audit lockfile integrity & duplicates"
+      },
+      {
+        "command": "zovoLockview.zovoTitle.diffLockfiles",
+        "title": "Zovo Pro: Compare two lockfiles"
+      },
+      {
+        "command": "zovoLockview.zovoTitle.exportPackageInventory",
+        "title": "Zovo Pro: Export package & license inventory"
+      },
+      {
+        "command": "zovoLockview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLockview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLockview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLockview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLockview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLockview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLockview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoLockview.zovoTitle.auditLockfile",
+          "when": "activeCustomEditorId == 'zovo-lockview.viewer' && config.zovoLockview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLockview.zovoTitle.diffLockfiles",
+          "when": "activeCustomEditorId == 'zovo-lockview.viewer' && config.zovoLockview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLockview.zovoTitle.exportPackageInventory",
+          "when": "activeCustomEditorId == 'zovo-lockview.viewer' && config.zovoLockview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoLockview.openWith",
+          "when": "resourceFilename =~ /^(pnpm-lock\\.yaml|.+\\.pnpm-lock\\.yaml|yarn\\.lock|bun\\.lock)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoLockview.zovoPro.auditLockfile",
+          "when": "resourceFilename =~ /^(pnpm-lock\\.yaml|.+\\.pnpm-lock\\.yaml|yarn\\.lock|bun\\.lock)$/i && !explorerResourceIsFolder && config.zovoLockview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLockview.zovoPro.diffLockfiles",
+          "when": "resourceFilename =~ /^(pnpm-lock\\.yaml|.+\\.pnpm-lock\\.yaml|yarn\\.lock|bun\\.lock)$/i && !explorerResourceIsFolder && config.zovoLockview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLockview.zovoPro.exportPackageInventory",
+          "when": "resourceFilename =~ /^(pnpm-lock\\.yaml|.+\\.pnpm-lock\\.yaml|yarn\\.lock|bun\\.lock)$/i && !explorerResourceIsFolder && config.zovoLockview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoLockview.auditLockfile",
+          "when": "config.zovoLockview.showProTools"
+        },
+        {
+          "command": "zovoLockview.diffLockfiles",
+          "when": "config.zovoLockview.showProTools"
+        },
+        {
+          "command": "zovoLockview.exportPackageInventory",
+          "when": "config.zovoLockview.showProTools"
+        },
+        {
+          "command": "zovoLockview.zovoPro.auditLockfile",
+          "when": "false"
+        },
+        {
+          "command": "zovoLockview.zovoPro.diffLockfiles",
+          "when": "false"
+        },
+        {
+          "command": "zovoLockview.zovoPro.exportPackageInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoLockview.zovoTitle.auditLockfile",
+          "when": "false"
+        },
+        {
+          "command": "zovoLockview.zovoTitle.diffLockfiles",
+          "when": "false"
+        },
+        {
+          "command": "zovoLockview.zovoTitle.exportPackageInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "pnpm & Yarn Lockfile Auditor",
+      "properties": {
+        "zovoLockview.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Lockfiles up to this size open in pnpm & Yarn Lockfile Auditor."
+        },
+        "zovoLockview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Resolved packages shown on one page."
+        },
+        "zovoLockview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (lockfile audit, lockfile diff and package inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoLockview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 lockfiles open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoLockview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.lockview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoLockview.start",
+        "title": "Get started with pnpm & Yarn Lockfile Auditor",
+        "description": "Inspect pnpm-lock.yaml, yarn.lock and bun.lock files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a lockfile",
+            "description": "Click any pnpm-lock.yaml, yarn.lock or bun.lock file in the Explorer, or run Open in pnpm & Yarn Lockfile Auditor.\n[Open the sample pnpm-lock.yaml file](command:zovoLockview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A pnpm-lock.yaml file open in the viewer showing duplicate package versions, dependency depth summary, integrity hash audit and workspace links."
+            },
+            "completionEvents": [
+              "onCommand:zovoLockview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

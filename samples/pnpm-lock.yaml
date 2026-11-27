@@ -1,0 +1,44 @@
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      zod:
+        specifier: ^3.23.8
+        version: 3.23.8
+      lodash-es:
+        specifier: ^4.17.21
+        version: 4.17.21
+    devDependencies:
+      typescript:
+        specifier: ^5.6.3
+        version: 5.6.3
+  packages/web:
+    dependencies:
+      '@acme/ui':
+        specifier: workspace:*
+        version: workspace:*
+      zod:
+        specifier: ^3.22.4
+        version: 3.22.4
+
+packages:
+  zod@3.23.8:
+    resolution: {integrity: sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g==}
+  zod@3.22.4:
+    resolution: {integrity: sha512-iC+8Io04lddc+mVqQ9AZ7OQ2MrUKGN+oIQyq1vemgt46jwCwLfhq7/pwnBnNXXXZb8VTVLKwp9EDkx+ryxIWmg==}
+  lodash-es@4.17.21:
+    resolution: {integrity: sha512-mKnC+QJ9pWVzv+C4/U3rRsHapFfHvQFoFB92e52xeyGMcX6/OlIl78je1u8vePzYZSkkogMPJ2yjxxsb89cxyw==}
+  legacy-internal@1.0.4:
+    resolution: {tarball: http://npm.internal.example/legacy-internal-1.0.4.tgz}
+  typescript@5.6.3:
+    resolution: {integrity: sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==}
+
+snapshots:
+  zod@3.23.8: {}
+  zod@3.22.4: {}
+  lodash-es@4.17.21: {}
+  legacy-internal@1.0.4:
+    dependencies:
+      zod: 3.22.4
+  typescript@5.6.3: {}

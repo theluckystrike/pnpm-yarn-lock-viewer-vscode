@@ -1,0 +1,17 @@
+{
+  // Bun text lockfile sample
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "acme-monorepo",
+      "dependencies": {
+        "zod": "^3.23.8",
+        "@acme/core": "workspace:*",
+      },
+    },
+  },
+  "packages": {
+    "zod": ["zod@3.23.8", "https://registry.npmjs.org/zod/-/zod-3.23.8.tgz", {}, "sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g=="],
+    "@acme/core": ["@acme/core@workspace:packages/core", "workspace:packages/core", {}, ""],
+  },
+}
